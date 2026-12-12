@@ -71,7 +71,7 @@ chaser email per overdue vendor, e.g. for DataBridge:
 python -m unittest test_invoice_tracker -v
 ```
 
-6 tests, all passing — ageing-bucket boundaries, totals on the sample data,
+7 tests, all passing — ageing-bucket boundaries, totals on the sample data,
 overdue count/total, paid invoices never flagged overdue, and top vendor.
 
 ## Files
