@@ -4,7 +4,29 @@ from pathlib import Path
 
 import pandas as pd
 
-from invoice_tracker import bucket_for, load_invoices, summarise
+from invoice_tracker import bucket_for, load_invoices, summarise, write_html_report
+
+
+class TestHtmlEscaping(unittest.TestCase):
+    def test_csv_values_are_escaped_in_html_report(self):
+        # A vendor / service containing markup must not reach the HTML raw.
+        df = load_invoices(HERE / "sample_invoices.csv", AS_OF)
+        # INV-110 is outstanding and overdue as of AS_OF, so it appears in
+        # both the vendor table and the overdue table.
+        mask = df["invoice_id"] == "INV-110"
+        assert mask.any()
+        df.loc[mask, "vendor"] = "<script>alert(1)</script>"
+        df.loc[mask, "service"] = "<b>bold</b>"
+        summary = summarise(df)
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_path = Path(tmp) / "report.html"
+            write_html_report(summary, AS_OF, out_path)
+            html_text = out_path.read_text(encoding="utf-8")
+        self.assertNotIn("<script>alert(1)</script>", html_text)
+        self.assertNotIn("<b>bold</b>", html_text)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html_text)
 
 HERE = Path(__file__).parent
 AS_OF = pd.Timestamp("2026-11-11")

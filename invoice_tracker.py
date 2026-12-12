@@ -12,6 +12,7 @@ Usage:
     python invoice_tracker.py --as-of 2026-11-30 sample_invoices.csv
 """
 import argparse
+import html
 import sys
 from pathlib import Path
 
@@ -78,18 +79,20 @@ def write_html_report(summary: dict, as_of: pd.Timestamp, out_path: Path) -> Non
         for label, amount in summary["bucket_totals"].items()
     )
     vendor_rows = "\n".join(
-        f"<tr><td>{r.vendor}</td><td>{int(r.n_invoices)}</td>"
+        f"<tr><td>{html.escape(str(r.vendor))}</td><td>{int(r.n_invoices)}</td>"
         f"<td>PKR {int(r.total):,}</td></tr>"
         for r in summary["vendor_totals"].itertuples()
     )
     overdue_rows = "\n".join(
-        f"<tr><td>{r.invoice_id}</td><td>{r.vendor}</td><td>{r.service}</td>"
+        f"<tr><td>{html.escape(str(r.invoice_id))}</td>"
+        f"<td>{html.escape(str(r.vendor))}</td>"
+        f"<td>{html.escape(str(r.service))}</td>"
         f"<td>PKR {int(r.amount_pkr):,}</td><td>{r.due_date.date()}</td>"
         f"<td>{int(r.days_overdue)} days</td></tr>"
         for r in summary["overdue"].itertuples()
     ) or "<tr><td colspan='6'>Nothing overdue. Nice work.</td></tr>"
 
-    html = f"""<!DOCTYPE html>
+    report_html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Vendor Invoice Aging Report — {as_of.date()}</title>
 <style>
@@ -115,7 +118,7 @@ th {{ background: #f0f0f0; }}
 <h2>Overdue invoices (worst first)</h2>
 <table><tr><th>Invoice</th><th>Vendor</th><th>Service</th><th>Amount</th><th>Due</th><th>Overdue by</th></tr>{overdue_rows}</table>
 </body></html>"""
-    out_path.write_text(html, encoding="utf-8")
+    out_path.write_text(report_html, encoding="utf-8")
 
 
 def write_follow_up_drafts(summary: dict, as_of: pd.Timestamp, out_path: Path) -> None:
