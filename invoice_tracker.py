@@ -9,7 +9,7 @@ badly, summarises what is owed per vendor and per ageing bucket, and writes:
 Usage:
     python invoice_tracker.py                 # uses sample_invoices.csv
     python invoice_tracker.py my_invoices.csv # uses your own file
-    python invoice_tracker.py --as-of 2026-11-30 sample_invoices.csv
+    python invoice_tracker.py --as-of 2027-01-13 sample_invoices.csv
 """
 import argparse
 import html

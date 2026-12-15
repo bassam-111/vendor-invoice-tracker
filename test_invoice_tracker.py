@@ -29,7 +29,7 @@ class TestHtmlEscaping(unittest.TestCase):
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html_text)
 
 HERE = Path(__file__).parent
-AS_OF = pd.Timestamp("2026-11-11")
+AS_OF = pd.Timestamp("2027-01-13")
 
 
 class TestBuckets(unittest.TestCase):
@@ -57,7 +57,7 @@ class TestSampleData(unittest.TestCase):
         self.assertEqual(self.summary["total_outstanding"], 650_400)
 
     def test_overdue(self):
-        # As of 2026-11-11: INV-103, 104, 105, 106, 107, 110, 111, 112 are overdue.
+        # As of 2027-01-13: INV-103, 104, 105, 106, 107, 110, 111, 112 are overdue.
         self.assertEqual(self.summary["overdue_count"], 8)
         self.assertEqual(self.summary["overdue_total"], 450_900)
 

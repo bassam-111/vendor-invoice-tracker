@@ -18,7 +18,7 @@ All data in `sample_invoices.csv` is fictional and for demo purposes only.
 
 ```bash
 pip install -r requirements.txt
-python invoice_tracker.py --as-of 2026-11-11 sample_invoices.csv
+python invoice_tracker.py --as-of 2027-01-13 sample_invoices.csv
 ```
 
 Use your own file instead of the sample, and omit `--as-of` to report on
@@ -46,7 +46,7 @@ Paid invoices are never counted as overdue, even if their due date has passed.
 ## Sample output
 
 ```
-Report date: 2026-11-11
+Report date: 2027-01-13
 Invoices: 15 (billed PKR 777,400, paid PKR 127,000)
 Outstanding: PKR 650,400
 Overdue: 8 invoices, PKR 450,900
